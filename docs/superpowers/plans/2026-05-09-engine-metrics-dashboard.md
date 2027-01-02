@@ -4064,7 +4064,7 @@ EOF
 
 ### Task 24: Manual verification checklist
 
-This task has no test code; it's a structured check the engineer runs against the live 67 cluster (vLLM V1 deployed at `10.100.121.67:30888`, Prometheus at `10.100.121.67:30121`). All findings get written into a checklist commit on top of the branch.
+This task has no test code; it's a structured check the engineer runs against the live 67 cluster (vLLM V1 deployed at `10.0.0.42:30888`, Prometheus at `10.0.0.42:30121`). All findings get written into a checklist commit on top of the branch.
 
 - [ ] **Step 1: Build runner images and start dev stack**
 
@@ -4079,7 +4079,7 @@ pnpm -F @modeldoctor/web dev &
 Open `http://localhost:5173/connections`, edit the existing Qwen2.5-7B-Instruct connection.
 - [ ] Engine dropdown shows 12 options (10 engines + higress + generic).
 - [ ] Picking "vLLM" persists; reload preserves the selection.
-- [ ] `prometheusUrl` is populated with `http://10.100.121.67:30121`.
+- [ ] `prometheusUrl` is populated with `http://10.0.0.42:30121`.
 
 - [ ] **Step 3: Run a prefix-cache-probe and inspect Engine Metrics**
 

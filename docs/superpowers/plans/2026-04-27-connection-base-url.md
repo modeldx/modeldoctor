@@ -590,7 +590,7 @@ describe("toApiBaseUrl", () => {
     ["https://api.openai.com/v1", "https://api.openai.com"],
     ["https://api.openai.com/", "https://api.openai.com"],
     ["https://api.openai.com", "https://api.openai.com"],
-    ["http://10.100.121.67:30888/v1/chat/completions", "http://10.100.121.67:30888"],
+    ["http://10.0.0.42:30888/v1/chat/completions", "http://10.0.0.42:30888"],
     ["http://gateway/proxy/qwen/v1/chat/completions", "http://gateway/proxy/qwen"],
     ["http://gateway/proxy/qwen", "http://gateway/proxy/qwen"],
   ])("strips %s → %s", (input, expected) => {
@@ -1100,9 +1100,9 @@ pnpm dev
 
 - [ ] **Step 5.3: Walk through the 7 smoke steps from the spec**
 
-- [ ] On `/connections`, paste a curl with full URL `http://10.100.121.67:30888/v1/chat/completions`. Verify the form auto-fills `apiBaseUrl = http://10.100.121.67:30888` (no path tail), inferred apiType = `chat`, model populated.
+- [ ] On `/connections`, paste a curl with full URL `http://10.0.0.42:30888/v1/chat/completions`. Verify the form auto-fills `apiBaseUrl = http://10.0.0.42:30888` (no path tail), inferred apiType = `chat`, model populated.
 - [ ] Save the connection.
-- [ ] On `/load-test`, load the saved connection. Verify EndpointPicker preview reads `→ POST http://10.100.121.67:30888/v1/chat/completions`. Switch apiType to `embeddings` — preview updates to `…/v1/embeddings`. Run a 5-second load test against the gateway → verify success in the API logs (the URL Vegeta hits should be the full reconstructed URL).
+- [ ] On `/load-test`, load the saved connection. Verify EndpointPicker preview reads `→ POST http://10.0.0.42:30888/v1/chat/completions`. Switch apiType to `embeddings` — preview updates to `…/v1/embeddings`. Run a 5-second load test against the gateway → verify success in the API logs (the URL Vegeta hits should be the full reconstructed URL).
 - [ ] On `/benchmarks`, click "Add", load the same connection. Verify the form's apiBaseUrl is the base. Run Throughput preset → expect ~40 s success, 1000/1000 metrics, same as the original Phase 5 smoke. This confirms the K8s driver still works after the field rename.
 - [ ] On `/e2e`, load the connection, run text + image + audio probes. Verify each probe hits the correct path (check API logs).
 - [ ] All four feature pages compile and render with no console errors.

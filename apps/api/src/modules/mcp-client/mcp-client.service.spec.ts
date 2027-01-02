@@ -161,7 +161,7 @@ describe("McpClientService", () => {
     // Private/cluster ranges ARE allowed — MCP servers are deliberately
     // registered by the admin against self-hosted (typically private-IP) infra.
     it.each([
-      ["http://10.100.121.67:30888/mcp-servers/camp/mcp", "private 10.0.0.0/8 cluster address"],
+      ["http://10.0.0.42:30888/mcp-servers/camp/mcp", "private 10.0.0.0/8 cluster address"],
       ["http://192.168.1.1/mcp", "private 192.168.0.0/16 address"],
       ["http://172.16.0.9/mcp", "private 172.16.0.0/12 address"],
       ["http://100.64.0.5/mcp", "CGNAT 100.64.0.0/10 address"],

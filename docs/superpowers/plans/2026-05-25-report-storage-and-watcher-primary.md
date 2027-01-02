@@ -2318,7 +2318,7 @@ exist BEFORE the API and runner Job can run.
 ### 1. Configure a bucket lifecycle (once per environment)
 
 ```bash
-mc alias set myminio http://10.100.121.67:31871 <access-key> <secret-key>
+mc alias set myminio http://10.0.0.42:31871 <access-key> <secret-key>
 mc ilm rule add --expire-days 30 myminio/<bucket>
 ```
 
@@ -2332,7 +2332,7 @@ and the API reads the same values from its own pod env.
 
 ```bash
 kubectl -n modeldoctor-benchmarks create secret generic md-benchmark-storage \
-  --from-literal=S3_ENDPOINT=http://10.100.121.67:31871 \
+  --from-literal=S3_ENDPOINT=http://10.0.0.42:31871 \
   --from-literal=S3_ACCESS_KEY=<key> \
   --from-literal=S3_SECRET_KEY=<secret> \
   --from-literal=S3_BUCKET=<bucket> \

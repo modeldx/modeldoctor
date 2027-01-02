@@ -1039,7 +1039,7 @@ spec:
 - [ ] **Step 4: 场景 values**
 
 `values-external.yaml`：`database.bundled=false` + 外接 url 占位、`storage.bundled=false` + OSS 占位并把 `forcePathStyle` 设 false、`ingress.host` 占位。
-`values-4pd.yaml`：4pd 集群的实际取值（MinIO `10.100.121.67:31871`、bucket `weetime`、`benchmarks.namespace`），**凭据留空并注明用 `--set` 或 existingSecret 传入**。
+`values-4pd.yaml`：4pd 集群的实际取值（MinIO `10.0.0.42:31871`、bucket `weetime`、`benchmarks.namespace`），**凭据留空并注明用 `--set` 或 existingSecret 传入**。
 
 - [ ] **Step 5: 验证**
 

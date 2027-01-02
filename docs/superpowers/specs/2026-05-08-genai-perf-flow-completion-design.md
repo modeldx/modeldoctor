@@ -48,7 +48,7 @@
 | 只有 `K8sBenchmarkRunner` 一种执行后端（PR #101 移除了 subprocess） | 一切运行必须走 K8s Job；本地 macOS 无法直跑 `genai-perf`（`perf_analyzer` 仅 Linux）。本地 dev 用 k3d 解决 |
 | `Connection.prometheusUrl` 已存在于 contracts / DB / api service | 0 schema 变更，只需前端 ConnectionDialog 暴露输入 + prefix-cache-probe 读取 |
 | runner image：`tools/build-runner-images.sh` 用 `git log -1 -- apps/benchmark-runner/` 的短 sha 作为 content-addressed tag，build + `k3d image import` 一把梭；`runner-images.ts` 经 `RUNNER_IMAGE_{TOOL}` env 反查 image 名 | 新增 prefix-cache-probe 需同步改 build 脚本（加进循环 + 加进 import 列表）+ `runner-images.ts` 的 TOOL_TO_IMAGE_ENV map + `env.schema.ts` 加 `RUNNER_IMAGE_PREFIX_CACHE_PROBE` 必填项 |
-| 测试集群 endpoint 在 `10.100.121.67:30888`，Prom 在 `10.100.121.67:30121`；本地 k3d 通过 NodePort 直连 | 端到端联调时 connection.baseUrl + prometheusUrl 都填 67 这一组；不需要 ExternalName/Ingress 兜底 |
+| 测试集群 endpoint 在 `10.0.0.42:30888`，Prom 在 `10.0.0.42:30121`；本地 k3d 通过 NodePort 直连 | 端到端联调时 connection.baseUrl + prometheusUrl 都填 67 这一组；不需要 ExternalName/Ingress 兜底 |
 | genai-perf `--profile-export-file foo.json` 实际写出 `foo_genai_perf.json` | 已在 outputFiles 声明里捕获（runtime.ts:157），不动 |
 | Prometheus 默认 15s 抓取间隔 | probe 脚本两次 snapshot 之间 `sleep 18`（15+3 缓冲）；`promBackoffSec` 设为可调参数兜底 |
 
@@ -280,11 +280,11 @@ PR 合入前必须手测一遍，截图入 PR description：
 2. 把脚本末尾打印的 RUNNER_IMAGE_* 全部贴进 apps/api/.env
 3. pnpm dev                                  # 起 web + api
 4. 在 web 上新建一个 connection：
-   - baseUrl: http://10.100.121.67:30888
+   - baseUrl: http://10.0.0.42:30888
    - apiKey: <真实 token>
    - model: gen-studio_Qwen2.5-0.5B-Instruct-hJfe
    - tokenizerHfId: Qwen/Qwen2.5-0.5B-Instruct
-   - prometheusUrl: http://10.100.121.67:30121
+   - prometheusUrl: http://10.0.0.42:30121
 5. 跑 inference / genai-perf benchmark：numPrompts=20, concurrency=4
    预期：BenchmarkDetailPage 显示 completed + 七项 summary metrics
 6. 跑 prefix-cache-validation / prefix-cache-probe：默认参数

@@ -431,7 +431,7 @@ const plan = (over: Partial<BuildCommandPlan["connection"]> = {}): BuildCommandP
   runId: "bm-1",
   params: vllmOmniBenchParamsSchema.parse({}),
   connection: {
-    baseUrl: "http://10.100.121.67:30888/",
+    baseUrl: "http://10.0.0.42:30888/",
     apiKey: "sk-secret",
     model: "gen-studio_Qwen2.5-Omni-7B-OFEd",
     customHeaders: "",
@@ -446,7 +446,7 @@ describe("buildCommand", () => {
   it("launches the omni driver with the env contract; secret only in secretEnv", () => {
     const r = buildCommand(plan());
     expect(r.argv).toEqual(["python", "-m", "runner.tools.omni_driver"]);
-    expect(r.env.MD_OMNI_BASE_URL).toBe("http://10.100.121.67:30888"); // 尾斜杠剥掉
+    expect(r.env.MD_OMNI_BASE_URL).toBe("http://10.0.0.42:30888"); // 尾斜杠剥掉
     expect(r.env.MD_OMNI_MODEL).toBe("gen-studio_Qwen2.5-Omni-7B-OFEd");
     expect(r.env.MD_OMNI_TOKENIZER_HF_ID).toBe("Qwen/Qwen2.5-Omni-7B");
     expect(JSON.parse(r.env.MD_OMNI_PARAMS).concurrencyLevels).toEqual([1, 8, 16, 32]);
@@ -2067,7 +2067,7 @@ Expected: 全绿(contracts / tool-adapters / insights-scoring / api / web + pyte
 ```bash
 cd apps/benchmark-runner
 MD_OMNI_PARAMS='{"concurrencyLevels":[1],"inputTokens":64,"outputTokens":32,"voiceTax":false,"numWarmups":0,"perPointTimeoutSeconds":300}' \
-MD_OMNI_BASE_URL='http://10.100.121.67:30888' \
+MD_OMNI_BASE_URL='http://10.0.0.42:30888' \
 MD_OMNI_MODEL='gen-studio_Qwen2.5-Omni-7B-OFEd' \
 MD_OMNI_TOKENIZER_HF_ID='Qwen/Qwen2.5-Omni-7B' \
 OPENAI_API_KEY='<connection 的 key>' \
@@ -2079,7 +2079,7 @@ Expected: `curve[0].status == "ok"`,`audioRtf.mean` 为合理值(该 7B 端点�
 
 - [ ] **Step 3: 全链路 UI 冒烟**
 
-`pnpm dev` → Connections 新建 omni category 连接(baseUrl `http://10.100.121.67:30888`,model `gen-studio_Qwen2.5-Omni-7B-OFEd`,tokenizerHfId `Qwen/Qwen2.5-Omni-7B`)→ `/benchmarks/omni` 新建 → 模板选「Omni 实时性 · 快检」→ 跑完看 OmniReport 曲线 → `/benchmarks/reports` 矩阵出现 omni 列。
+`pnpm dev` → Connections 新建 omni category 连接(baseUrl `http://10.0.0.42:30888`,model `gen-studio_Qwen2.5-Omni-7B-OFEd`,tokenizerHfId `Qwen/Qwen2.5-Omni-7B`)→ `/benchmarks/omni` 新建 → 模板选「Omni 实时性 · 快检」→ 跑完看 OmniReport 曲线 → `/benchmarks/reports` 矩阵出现 omni 列。
 Expected: 全链路可用;Insights 详情页对该 run 出 omni findings。
 
 - [ ] **Step 4: Commit(如有冒烟期间的小修)+ 收尾**

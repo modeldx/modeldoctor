@@ -95,7 +95,7 @@ LoadTest service    Each E2E probe         Benchmark           future tests
 | `https://api.openai.com/v1` | `https://api.openai.com` |
 | `https://api.openai.com/` | `https://api.openai.com` |
 | `https://api.openai.com` | `https://api.openai.com` |
-| `http://10.100.121.67:30888/v1/chat/completions` | `http://10.100.121.67:30888` |
+| `http://10.0.0.42:30888/v1/chat/completions` | `http://10.0.0.42:30888` |
 | `http://gateway/proxy/qwen/v1/chat/completions` | `http://gateway/proxy/qwen` |
 
 Idempotent: `toApiBaseUrl(toApiBaseUrl(x)) === toApiBaseUrl(x)` for all inputs.
@@ -390,11 +390,11 @@ Each commit individually green:
 After commit 3 (web layer), repeat the Phase 5 smoke (spec §12 of `2026-04-26-benchmark-phase-5-web-ui-design.md`):
 
 1. Reset local Postgres: `pnpm -F @modeldoctor/api db:migrate:reset --force`.
-2. Start `pnpm dev`, browse to `/connections`, paste curl: `curl http://10.100.121.67:30888/v1/chat/completions -H "Authorization: Bearer sk-…" -d '{"model": "gen-studio_…", "messages": [...]}'`.
-3. Verify the form shows `apiBaseUrl = http://10.100.121.67:30888` (no `/v1/...` tail), inferred apiType = `chat`, model populated.
+2. Start `pnpm dev`, browse to `/connections`, paste curl: `curl http://10.0.0.42:30888/v1/chat/completions -H "Authorization: Bearer sk-…" -d '{"model": "gen-studio_…", "messages": [...]}'`.
+3. Verify the form shows `apiBaseUrl = http://10.0.0.42:30888` (no `/v1/...` tail), inferred apiType = `chat`, model populated.
 4. Save the connection.
-5. `/load-test` page: load that connection. Verify EndpointPicker preview shows `→ POST http://10.100.121.67:30888/v1/chat/completions`. Switch apiType to `embeddings`, preview updates to `…/v1/embeddings`. Run a small load test → expect Vegeta to hit the right URL (check apps/api logs).
-6. `/benchmarks` → Add → load the same connection. Verify `apiBaseUrl` field is `http://10.100.121.67:30888`. Run a benchmark with Throughput preset → expect the same end-to-end success as the Phase 5 smoke (40s, 1000/1000, real metrics). Confirms the field rename didn't break the K8s driver.
+5. `/load-test` page: load that connection. Verify EndpointPicker preview shows `→ POST http://10.0.0.42:30888/v1/chat/completions`. Switch apiType to `embeddings`, preview updates to `…/v1/embeddings`. Run a small load test → expect Vegeta to hit the right URL (check apps/api logs).
+6. `/benchmarks` → Add → load the same connection. Verify `apiBaseUrl` field is `http://10.0.0.42:30888`. Run a benchmark with Throughput preset → expect the same end-to-end success as the Phase 5 smoke (40s, 1000/1000, real metrics). Confirms the field rename didn't break the K8s driver.
 7. `/e2e` → load connection, run text/image/audio probes → all three hit `…/v1/chat/completions` (image probe uses vision modality, audio probe uses omni-model speech output — both via chat completions endpoint).
 
 If all 7 pass: the refactor is end-to-end clean. PR ready for merge.

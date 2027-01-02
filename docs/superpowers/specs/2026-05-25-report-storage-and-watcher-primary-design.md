@@ -233,7 +233,7 @@ K8S_WATCHER_MODE: z.enum(["off", "backstop", "primary"]).default("primary"),
 
 ```bash
 kubectl -n modeldoctor-benchmarks create secret generic md-benchmark-storage \
-  --from-literal=S3_ENDPOINT=http://10.100.121.67:31871 \
+  --from-literal=S3_ENDPOINT=http://10.0.0.42:31871 \
   --from-literal=S3_ACCESS_KEY=<key> \
   --from-literal=S3_SECRET_KEY=<secret> \
   --from-literal=S3_BUCKET=weetime \

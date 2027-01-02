@@ -839,13 +839,13 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const fixtureBuf = fs.readFileSync(path.join(__dirname, "__fixtures__/result.json"));
 
 const baseConn = {
-  baseUrl: "http://10.100.121.67:30888",
+  baseUrl: "http://10.0.0.42:30888",
   apiKey: "sk-test",
   model: "Qwen/Qwen2.5-0.5B-Instruct",
   customHeaders: "",
   queryParams: "",
   tokenizerHfId: null,
-  prometheusUrl: "http://10.100.121.67:30121",
+  prometheusUrl: "http://10.0.0.42:30121",
 };
 
 const baseParams = {
@@ -866,8 +866,8 @@ describe("prefix-cache-probe.buildCommand", () => {
     expect(r.argv[0]).toBe("python");
     expect(r.argv[1]).toBe("/app/probe.py");
     const flat = r.argv.join(" ");
-    expect(flat).toContain("--url http://10.100.121.67:30888");
-    expect(flat).toContain("--prom http://10.100.121.67:30121");
+    expect(flat).toContain("--url http://10.0.0.42:30888");
+    expect(flat).toContain("--prom http://10.0.0.42:30121");
     expect(flat).toContain("--model Qwen/Qwen2.5-0.5B-Instruct");
     expect(flat).toContain("--rounds 2");
     expect(flat).toContain("--requests 10");
@@ -1675,7 +1675,7 @@ In `apps/web/src/features/connections/ConnectionDialog.tsx`, find the existing `
       <FormControl>
         <Input
           type="url"
-          placeholder="http://10.100.121.67:30121"
+          placeholder="http://10.0.0.42:30121"
           {...field}
           value={field.value ?? ""}
           onChange={(e) => field.onChange(e.target.value === "" ? null : e.target.value)}
@@ -2308,11 +2308,11 @@ In the web UI, create a connection:
 
 ```
 name:           e2e-67-vllm
-baseUrl:        http://10.100.121.67:30888
+baseUrl:        http://10.0.0.42:30888
 apiKey:         <real token>
 model:          gen-studio_Qwen2.5-0.5B-Instruct-hJfe
 tokenizerHfId:  Qwen/Qwen2.5-0.5B-Instruct
-prometheusUrl:  http://10.100.121.67:30121
+prometheusUrl:  http://10.0.0.42:30121
 category:       text
 ```
 

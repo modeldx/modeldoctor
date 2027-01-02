@@ -22,7 +22,7 @@
 3. **语音税**——回答「开语音输出比纯文本贵多少」(定价/容量输入);
 4. **Insights 自动打分**——omni 端点进入覆盖矩阵与健康度体系。
 
-### 实测确认的端点行为(2026-07-16,`http://10.100.121.67:30888` Qwen2.5-Omni-7B)
+### 实测确认的端点行为(2026-07-16,`http://10.0.0.42:30888` Qwen2.5-Omni-7B)
 
 - 非流式:响应含**两个 `index:0` 的 choice**,一个 `message.content`(文本)、一个 `message.audio.data`(base64 WAV,mono/24kHz/16bit)——音频默认开启;解析音频**必须遍历所有 choices**。
 - 流式:chunk 带顶层 `"modality": "text" | "audio"` 字段;先逐 token 文本,后若干大段 base64 WAV(每段自含 RIFF 头)。
@@ -213,7 +213,7 @@ omni: {
 - **adapter 单测**(vitest):schema 校验(档位边界、extraArgs 逃生舱)、buildCommand 快照、`parseFinalReport` 用真实 result.json fixture;
 - **driver 单测**(pytest):stdout 解析用 `repots` 实验 obench 真实输出 fixture;单点失败继续、全失败退出码、tokenizer 解析顺序、双臂 num-prompts 规则;
 - **注册一致性**:`assertScenariosInvariant` 既有 spec 自动覆盖;category-defaults 的 `satisfies` 编译期兜底;
-- **e2e 冒烟**(手动/CI 可选):打 `http://10.100.121.67:30888` Qwen2.5-Omni-7B,quick 模板跑通全链路。
+- **e2e 冒烟**(手动/CI 可选):打 `http://10.0.0.42:30888` Qwen2.5-Omni-7B,quick 模板跑通全链路。
 
 ## 8. 待验证 / 开放问题
 
